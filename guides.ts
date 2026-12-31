@@ -4,7 +4,7 @@ import type { Plugin } from 'vite'
 const base = 'https://aixingqiu.pages.dev/'
 const guides = [
   ['openai','chatgpt','ChatGPT Plus 和 Pro 月卡怎么选','先看账号页面。这里的四款月卡都要求个人账号已恢复 Free。取消续订后如果仍显示 Plus，请等本期结束。再按需要对照 Plus、Pro 5X、200 和 500，确认订单上的档位。'],
-  ['gemini','gemini','Gemini Pro 与 Ultra 月卡的账号要求','先区分“目前没有会员”和“从未订阅过”。Pro 要看当前会员状态，Ultra 20X 还涉及历史订阅。用过试用的用户请先确认资格。涉及支付资料的变更，请先了解对其他服务的影响。'],
+  ['gemini','gemini','Gemini Pro 与 Ultra 月卡的账号要求','先区分“目前没有会员”和“从未订阅过”。Pro 要看当前会员状态，Ultra 5X 另有付款资料要求。用过试用的用户请先确认资格。涉及支付资料的变更，请先了解对其他服务的影响。'],
   ['grok','grok','Grok Plus 月卡与 Premium 兑换码怎么选','先核对付款地区。这里的 Plus 标注为墨西哥区，Premium 兑换码标注为美国区。若地区不匹配，请暂停购买。已有有效会员也要先确认能否叠加。'],
   ['claude','claude','Claude Pro 直充与 Max 兑换码的区别','Pro 有 iOS 直充和兑换码两种方式。Max 兑换码还分 5X 和 20X。美国区兑换码发出后无法更换地区或档位，请先核对付款地区，缺货时可回商城咨询补货。']
 ]
