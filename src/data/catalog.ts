@@ -335,7 +335,7 @@ const catalog: ProductItem[] = [
     duration: '1 个月（30 天）',
     warranty: '30 天订阅保障',
     tags: ['官方 $200 档', '充自己号', '菲律宾区', '30天质保'],
-    checkoutWarning: '库存仅剩 1 件（以 16688 实时页为准）；仅限 Free 免费个人账号，不可叠加。',
+    checkoutWarning: '仅限 Free 免费个人账号，不可叠加。',
     highlights: [
       '对应官网 $200/月 Pro 专业版订阅，充入您自己的个人账号独享',
       '菲律宾区正规官方渠道 1 卡 1 付，官方邮件与账单收据齐全',
@@ -509,7 +509,7 @@ const catalog: ProductItem[] = [
     duration: '1 个月（30 天）',
     warranty: '30 天订阅质保',
     tags: ['含 20TB 云盘', '非 iOS 官充', '个人独享', '需关支付资料'],
-    checkoutWarning: '下单前必须先在 payments.google.com 关闭所有付款资料，且账号须无活跃订阅！',
+    checkoutWarning: '卖家要求无活跃订阅并关闭付款资料。请先核实对其他服务的影响，有疑问请勿操作或下单。',
     highlights: [
       '对应谷歌官网 $99.99/月 Ultra 5X 套餐，采用非 iOS 正规官方卡自助充值',
       '包含最新 Gemini 4 系列高阶模型与 5 倍重度使用配额',
