@@ -446,7 +446,7 @@ const catalog: ProductItem[] = [
     listPrice: 114.40,
     promoPrice: 114.40,
     officialRef: '官网 $19.99/月',
-    stockQty: 80,
+    stockQty: 76,
     stockStatus: 'high',
     region: '正规 iOS 渠道',
     channel: '卡密自助直充（充自己谷歌号）',
