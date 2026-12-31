@@ -18,6 +18,7 @@ export interface ProductItem {
   /** 独立商城自有标识（更换供应商时保持 URL 与页面不变） */
   slug: string
   /** 绑定的 16688 平台商品编号 —— 换货源只需修改此字段 */
+  minQty?: number
   listed?: boolean
   goodsNo: string
   /** 对应 16688 原始商品名称（仅用于后台映射对照，不在前台展示） */
@@ -88,11 +89,11 @@ export const STORE_CONFIG = {
   regionLabel: '中国北京',
   snapshotDate: '2026-12-31',
   promo: {
-    title: '年末限时惠 · 全场 1 件即享 9.5 折',
+    title: '年末限时惠 · 全场 9.5 折，部分商品 10 件起购',
     subtitle: '无需领券，在 16688 结算页自动抵扣 5% 活动优惠',
-    discountRate: 0.95,
-    deadlineIso: '2026-12-27T23:59:59+08:00',
-    deadlineDisplay: '12 月 27 日 23:59 截止',
+    discountPercent: 5,
+    deadlineIso: '2026-12-31T23:59:59+08:00',
+    deadlineDisplay: '12 月 31 日 23:59 截止',
   },
 }
 
@@ -194,7 +195,7 @@ export function getCheckoutUrl(goodsNo: string): string {
   return `https://www.16688.com.cn/goods/${goodsNo}`
 }
 
-export const promoActive = Date.now() < Date.parse(STORE_CONFIG.promo.deadlineIso)
+export const promoActive = Date.now() < Date.parse(STORE_CONFIG.promo.deadlineIso) + 1000
 const catalog: ProductItem[] = [
   // ==================== OpenAI / ChatGPT (4) ====================
   {
@@ -914,6 +915,7 @@ const catalog: ProductItem[] = [
   {
     slug: 'account-chatgpt-free-2fa',
     goodsNo: 'G36394337',
+    minQty: 10,
     sourceOriginalName: 'G Free-账密 2fa AT（不保AT失效 ） ——适合各类业务(可网页，除Codex)',
     brand: 'account',
     name: 'ChatGPT Free 成品号 (2FA/AT)',
@@ -933,14 +935,14 @@ const catalog: ProductItem[] = [
     checkoutWarning: '未绑定手机接码，不可用于 Codex；不保 AT 失效，质保仅限提取后立即首登测试。',
     highlights: [
       '完整交付格式：邮箱----密码----2FA----access_token，适合各类网页端常规业务',
-      '单次最高可购 10 件，24 小时全自动发卡',
+      '10 件起购，24 小时全自动发卡',
       '支持提取后立即首次登录测试质保',
     ],
     specs: [
       { label: '账号类型', value: 'ChatGPT Free 基础成品号' },
       { label: '发货格式', value: '邮箱----密码----2fa----access_token' },
       { label: '适用范围', value: '网页端与常规业务（不可用于 Codex）' },
-      { label: '单笔限购', value: '最多 10 件' },
+      { label: '起购数量', value: '10 件' },
       { label: '质保规则', value: '仅保提取后立即测试的首次登录' },
     ],
     requirements: [
@@ -1125,6 +1127,7 @@ const catalog: ProductItem[] = [
   {
     slug: 'email-outlook-oauth2',
     goodsNo: 'G35101285',
+    minQty: 10,
     sourceOriginalName: '【零】全新 微软邮箱Outlook Hotmail-令牌长效(已授权oauth2，IMAP GRAPH)',
     brand: 'email',
     name: '微软 Outlook / Hotmail 全新邮箱',
@@ -1139,7 +1142,7 @@ const catalog: ProductItem[] = [
     channel: '24 小时自动发卡',
     duration: '长效 OAuth2 令牌',
     warranty: '低价批发无售后',
-    tags: ['全新未注册', 'OAuth2 / IMAP', '快捷取件', '限购 10 件'],
+    tags: ['全新未注册', 'OAuth2 / IMAP', '快捷取件', '10 件起购'],
     checkoutWarning: '仅支持通过快捷取件网址/API 收信，无法直接登录微软官网；低价批发链接无售后，重要业务慎用。',
     highlights: [
       '全新纯净 Outlook / Hotmail 微软邮箱，未注册任何第三方项目',
@@ -1150,7 +1153,7 @@ const catalog: ProductItem[] = [
       { label: '邮箱类型', value: '微软 Outlook / Hotmail（通用）' },
       { label: '发货格式', value: '邮箱----密码----client_id----refresh_token' },
       { label: '收信方式', value: '快捷取件网址 / OAuth2 API / IMAP' },
-      { label: '单笔限购', value: '最多 10 件' },
+      { label: '起购数量', value: '10 件' },
       { label: '售后说明', value: '微利批发价，售出无售后' },
     ],
     requirements: [
@@ -1479,9 +1482,9 @@ const catalog: ProductItem[] = [
 ]
 
 export const PRODUCTS = catalog.filter(product => product.listed !== false).map(product => {
-  const cents = Math.round(product.listPrice * 100)
-  const discount = promoActive ? Math.round(cents * (1 - STORE_CONFIG.promo.discountRate)) : 0
-  return { ...product, promoPrice: (cents - discount) / 100 }
+  const cents = Math.round(product.listPrice * 100) * (product.minQty ?? 1)
+  const discount = promoActive ? Math.round(cents * STORE_CONFIG.promo.discountPercent / 100) : 0
+  return { ...product, listPrice: cents / 100, promoPrice: (cents - discount) / 100 }
 })
 
 export const FAQS = [
@@ -1491,7 +1494,7 @@ export const FAQS = [
   },
   {
     q: '「年末 1 件 9.5 折」优惠怎么使用？需要领券吗？',
-    a: '无需领券。截至 12 月 27 日 23:59，全场单件下单即自动享受 9.5 折。点击「立即购买」跳转至 16688 单品结算页后，底部会自动显示「活动优惠」和折后「支付金额」。页面展示的价格为本次核对快照，最终实付以 16688 实时结算页为准。',
+    a: '无需领券。截至 12 月 31 日 23:59，按商品起购数量下单即自动享受 9.5 折。点击「立即购买」跳转至 16688 单品结算页后，底部会自动显示「活动优惠」和折后「支付金额」。页面展示的价格为本次核对快照，最终实付以 16688 实时结算页为准。',
   },
   {
     q: '如果我的账号里已经有会员，可以直接叠加或续费吗？',

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Sparkles } from 'lucide-react'
-import { STORE_CONFIG } from '../data/catalog'
+import { promoActive, STORE_CONFIG } from '../data/catalog'
 
 interface TimeLeft {
   days: number
@@ -11,7 +11,7 @@ interface TimeLeft {
 }
 
 function calcTimeLeft(): TimeLeft {
-  const diff = new Date(STORE_CONFIG.promo.deadlineIso).getTime() - Date.now()
+  const diff = new Date(STORE_CONFIG.promo.deadlineIso).getTime() + 1000 - Date.now()
   if (diff <= 0) {
     return { days: 0, hours: 0, minutes: 0, seconds: 0, expired: true }
   }
@@ -28,8 +28,19 @@ export function PromoCountdown() {
   const [time, setTime] = useState<TimeLeft>(() => calcTimeLeft())
 
   useEffect(() => {
-    const timer = window.setInterval(() => setTime(calcTimeLeft()), 1000)
-    return () => window.clearInterval(timer)
+    if (!promoActive) return
+    const update = () => {
+      const remaining = calcTimeLeft()
+      // Refresh the module-level catalog and FAQ when the campaign ends.
+      if (remaining.expired) window.location.reload()
+      else setTime(remaining)
+    }
+    const timer = window.setInterval(update, 1000)
+    window.addEventListener('pageshow', update)
+    return () => {
+      window.clearInterval(timer)
+      window.removeEventListener('pageshow', update)
+    }
   }, [])
 
   if (time.expired) return null

@@ -42,7 +42,7 @@ export function ProductDetailModal({
 
   const brandMeta = BRAND_META[product.brand]
   const isOut = product.stockStatus === 'out'
-  const hasSavings = product.listPrice - product.promoPrice >= 0.01
+  const hasSavings = product.listPrice > product.promoPrice
   const saveAmount = (product.listPrice - product.promoPrice).toFixed(2)
 
   return (
@@ -108,7 +108,7 @@ export function ProductDetailModal({
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
                   <div>
                     <div className="text-xs font-medium text-slate-500">
-                      {promoActive ? '9.5 折预估实付' : '参考价'}
+                      {product.minQty && (product.minQty + ' 件合计 · ')}{promoActive ? '9.5 折预估实付' : '参考价'}
                     </div>
                     <div className="mt-1 flex items-baseline gap-2.5">
                       <span className="text-3xl font-bold tracking-tight text-slate-950 tabular-nums">
@@ -257,7 +257,7 @@ export function ProductDetailModal({
         {/* Sticky Bottom CTA Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-white px-5 py-4">
           <div>
-            <div className="text-[11px] text-slate-400">{promoActive ? '9.5 折预估实付' : '参考价'}</div>
+            <div className="text-[11px] text-slate-400">{product.minQty && (product.minQty + ' 件合计 · ')}{promoActive ? '9.5 折预估实付' : '参考价'}</div>
             <div className="text-xl font-bold text-slate-950 tabular-nums">
               ¥{product.promoPrice.toFixed(2)}
             </div>

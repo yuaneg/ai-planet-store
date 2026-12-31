@@ -12,7 +12,7 @@ export function ProductCard({
 }) {
   const isOut = product.stockStatus === 'out'
   const isLow = product.stockStatus === 'low'
-  const hasSavings = product.listPrice - product.promoPrice >= 0.01
+  const hasSavings = product.listPrice > product.promoPrice
   const saveAmount = (product.listPrice - product.promoPrice).toFixed(2)
 
   return (
@@ -99,7 +99,7 @@ export function ProductCard({
           <div className="flex items-end justify-between gap-2 border-t border-slate-100 pt-4">
             <div>
               <div className="flex items-center gap-1.5 text-xs text-slate-400">
-                <span>{promoActive ? '9.5 折预估价' : '参考价'}</span>
+                <span>{product.minQty && (product.minQty + ' 件合计 · ')}{promoActive ? '9.5 折预估价' : '参考价'}</span>
                 {!isOut && hasSavings && (
                   <span className="rounded bg-emerald-50 px-1.5 py-0.2 font-medium text-emerald-700">
                     省 ¥{saveAmount}
