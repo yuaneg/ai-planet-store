@@ -627,7 +627,7 @@ const catalog: ProductItem[] = [
     tags: ['充自己号', '墨西哥区', '自动发码', '30天保障'],
     checkoutWarning: '本商品为本人账号充值（不含成品号），已有会员请等待到期后再兑换，不可叠加。',
     highlights: [
-      '墨西哥区（MX）正价月付渠道，折后仅约 ¥61.27，低门槛体验 Grok 付费权益',
+      '墨西哥区（MX）正价月付渠道，低门槛体验 Grok 付费权益',
       '覆盖日常聊天、语音交互、图片生成与代码辅助（具体额度以官方账号页为准）',
       '付款后自动发放兑换码与操作说明，本人账号自助兑换，安全免密',
       '提供 30 天订阅保障，渠道原因提前掉订阅按剩余未使用天数比例处理',
@@ -656,7 +656,7 @@ const catalog: ProductItem[] = [
     comparison: {
       tierLabel: 'Grok Plus',
       usageQuota: '日常对话、语音、生图与编程共享额度',
-      extras: '墨西哥区正价月卡 · 折后 ¥61.27',
+      extras: '墨西哥区正价月卡',
       eligibility: '本人无订阅账号（不可叠加）',
     },
   },
@@ -931,7 +931,7 @@ const catalog: ProductItem[] = [
     checkoutWarning: '未绑定手机接码，不可用于 Codex；不保 AT 失效，质保仅限提取后立即首登测试。',
     highlights: [
       '完整交付格式：邮箱----密码----2FA----access_token，适合各类网页端常规业务',
-      '单价极低（¥0.08），单次最高可购 10 件，24 小时全自动发卡',
+      '单次最高可购 10 件，24 小时全自动发卡',
       '支持提取后立即首次登录测试质保',
     ],
     specs: [
@@ -1142,7 +1142,7 @@ const catalog: ProductItem[] = [
     highlights: [
       '全新纯净 Outlook / Hotmail 微软邮箱，未注册任何第三方项目',
       '已授权 OAuth2、IMAP 与 Microsoft Graph，附带 client_id 与长效 refresh_token',
-      '支持快捷取件平台（mail.leadbee.cn）一键粘贴查收邮件，单价仅 ¥0.05',
+      '支持快捷取件平台（mail.leadbee.cn）一键粘贴查收邮件',
     ],
     specs: [
       { label: '邮箱类型', value: '微软 Outlook / Hotmail（通用）' },
@@ -1157,7 +1157,7 @@ const catalog: ProductItem[] = [
       '对邮箱后缀有特定需求请在下单前先联系客服确认；收货后请自行刷新 token',
     ],
     warrantyRules: [
-      '批发特价商品（¥0.05），利润微薄，拍下即认可无售后条款，看好再下单',
+      '批发特价商品，利润微薄，拍下即认可无售后条款，看好再下单',
     ],
     steps: [
       '点击「立即购买」自动获取 4 段邮箱与令牌卡密',
@@ -1166,7 +1166,7 @@ const catalog: ProductItem[] = [
     comparison: {
       tierLabel: 'Outlook OAuth2',
       usageQuota: '短期/批量收码 · 已授权 IMAP/GRAPH',
-      extras: '¥0.05 批发价 · 现货 2894 件',
+      extras: '批发价',
       eligibility: '仅快捷取件/API，不可登官网',
     },
   },
@@ -1192,7 +1192,7 @@ const catalog: ProductItem[] = [
     highlights: [
       '发货格式清晰：icloud邮箱----专属收件API链接，打开浏览器直接查看最新邮件',
       '99.9% 高稳定收码率，无需配置客户端或登录苹果账号，即买即用',
-      '库存充足（1476 件），折后仅 ¥0.14/个',
+      '按件购买，价格以结算页为准',
     ],
     specs: [
       { label: '邮箱类型', value: 'iCloud 专属收码邮箱' },
@@ -1215,7 +1215,7 @@ const catalog: ProductItem[] = [
     comparison: {
       tierLabel: 'iCloud API 邮箱',
       usageQuota: '网页 API 直接读取最新验证码',
-      extras: '¥0.14/个 · 免客户端配置',
+      extras: '免客户端配置',
       eligibility: '售出无售后，注册后须设 2FA',
     },
   },
@@ -1287,7 +1287,7 @@ const catalog: ProductItem[] = [
     checkoutWarning: '特价商品无后续售后，仅保证第一次能正常登录，不熟悉 Google 2FA 登录流程请勿下单。',
     highlights: [
       '标准 Google 个人邮箱账号，完整交付：Google账号----密码----2FA 密钥',
-      '折后仅 ¥7.51，性价比突出，自动秒发',
+      '自动秒发',
     ],
     specs: [
       { label: '邮箱类型', value: '特价 Google 个人 Gmail 邮箱' },
@@ -1309,7 +1309,7 @@ const catalog: ProductItem[] = [
     comparison: {
       tierLabel: '特价 Google 邮箱',
       usageQuota: '个人 Gmail 账号（含 2FA）',
-      extras: '¥7.51 特价 · 自动秒发',
+      extras: '自动秒发',
       eligibility: '仅保首次登录，无后续售后',
     },
   },
@@ -1385,12 +1385,12 @@ const catalog: ProductItem[] = [
     channel: 'CDK 自助兑换收码',
     duration: '有效 20 分钟 / 最多 3 码',
     warranty: 'CDK 无效/分配失败售后',
-    tags: ['有效 20 分钟', '最多收 3 码', 'CDK 自助兑换', '折后 ¥0.29'],
+    tags: ['有效 20 分钟', '最多收 3 码', 'CDK 自助兑换'],
     checkoutWarning: '短效收码服务（不含邮箱登录密码），有效约 20 分钟、最多收 3 码！注册后务必 5-10 分钟内设密码并开 2FA。',
     highlights: [
       '专为 OpenAI 新号注册流程优化，CDK 自助兑换立即分配短效收码邮箱',
       '每个 CDK 有效约 20 分钟、最多可接收 3 次验证码，足以完成注册与安全初始化',
-      '折后仅 ¥0.29，支持 CDK 无效或邮箱分配失败售后',
+      '支持 CDK 无效或邮箱分配失败售后',
     ],
     specs: [
       { label: '服务类型', value: 'OpenAI 注册专用短效收码服务' },
@@ -1416,7 +1416,7 @@ const catalog: ProductItem[] = [
     comparison: {
       tierLabel: 'OpenAI 短效收码',
       usageQuota: '20 分钟有效 · 最多收 3 次验证码',
-      extras: 'CDK 自助兑换 · ¥0.29/次',
+      extras: 'CDK 自助兑换',
       eligibility: '仅收码无密码，注册后须开 2FA',
     },
   },

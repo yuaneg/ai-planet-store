@@ -33,7 +33,7 @@ export function ComparisonSection({
               按需选择最适合你的算力档位
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-slate-500">
-              清晰对比各档位折后参考价、适用账号条件、附加权益与库存快照，拒绝踩坑和选错档位。
+              清晰对比各档位参考价、适用账号条件、附加权益与库存快照，拒绝踩坑和选错档位。
             </p>
           </div>
 

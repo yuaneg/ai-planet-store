@@ -255,7 +255,8 @@ export default function App() {
                 <strong>24 小时自动发卡</strong>。
               </p>
 
-              {/* Hero CTAs */}
+              <nav className="mt-4 text-sm text-blue-700 leading-7" aria-label="选购指南">选购指南　<a href="/chatgpt/">ChatGPT</a>　<a href="/gemini/">Gemini</a>　<a href="/grok/">Grok</a>　<a href="/claude/">Claude</a></nav>
+              <p className="mt-2 text-xs text-slate-600">价格与库存为 {STORE_CONFIG.snapshotDate} 快照，请在 16688 结算页核实。</p>
               <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
                 <a
                   href="#catalog"
