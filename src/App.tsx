@@ -504,7 +504,7 @@ export default function App() {
                   没有找到符合当前筛选条件的套餐
                 </p>
                 <p className="mt-1 text-xs text-slate-400">
-                  提示：Claude 系列当前处于补货状态，取消「仅看现货」即可查看详情与价格参考。
+                  提示：当前筛选条件下暂无现货，取消「仅看现货」即可查看详情与价格参考。
                 </p>
                 <button
                   type="button"
