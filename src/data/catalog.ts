@@ -212,7 +212,7 @@ const catalog: ProductItem[] = [
     listPrice: 127.18,
     promoPrice: 127.18,
     officialRef: '官网 $20/月',
-    stockQty: 286,
+    stockQty: 285,
     stockStatus: 'high',
     region: '菲律宾区',
     channel: '官方订阅渠道（1号1卡1付）',
